@@ -1,0 +1,1601 @@
+{
+  "address": "EscapeFezQneK4bXRhcaBW19qQNj2xLJpaJX9pouM6C1",
+  "metadata": {
+    "name": "escape_fee",
+    "version": "0.1.0",
+    "spec": "0.1.0"
+  },
+  "instructions": [
+    {
+      "name": "claim_cashback",
+      "discriminator": [
+        37,
+        58,
+        35,
+        126,
+        190,
+        53,
+        228,
+        197
+      ],
+      "accounts": [
+        {
+          "name": "user_cashback_accumulator",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  117,
+                  115,
+                  101,
+                  114,
+                  95,
+                  99,
+                  97,
+                  115,
+                  104,
+                  98,
+                  97,
+                  99,
+                  107
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "user"
+              }
+            ]
+          }
+        },
+        {
+          "name": "user",
+          "writable": true,
+          "relations": [
+            "user_cashback_accumulator"
+          ]
+        },
+        {
+          "name": "cranker",
+          "signer": true
+        },
+        {
+          "name": "event_authority",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  95,
+                  95,
+                  101,
+                  118,
+                  101,
+                  110,
+                  116,
+                  95,
+                  97,
+                  117,
+                  116,
+                  104,
+                  111,
+                  114,
+                  105,
+                  116,
+                  121
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "claim_sharing",
+      "discriminator": [
+        242,
+        110,
+        236,
+        76,
+        64,
+        74,
+        3,
+        114
+      ],
+      "accounts": [
+        {
+          "name": "fee_vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  102,
+                  101,
+                  101,
+                  45,
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "token_mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "token_mint"
+        },
+        {
+          "name": "recipient",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "event_authority",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  95,
+                  95,
+                  101,
+                  118,
+                  101,
+                  110,
+                  116,
+                  95,
+                  97,
+                  117,
+                  116,
+                  104,
+                  111,
+                  114,
+                  105,
+                  116,
+                  121
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "deposit_fee",
+      "discriminator": [
+        11,
+        51,
+        105,
+        140,
+        198,
+        229,
+        7,
+        77
+      ],
+      "accounts": [
+        {
+          "name": "fee_router_config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  102,
+                  101,
+                  101,
+                  95,
+                  114,
+                  111,
+                  117,
+                  116,
+                  101,
+                  114
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "caller_authority",
+          "signer": true
+        },
+        {
+          "name": "routing_config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  111,
+                  117,
+                  116,
+                  105,
+                  110,
+                  103,
+                  95,
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "mint",
+          "relations": [
+            "routing_config"
+          ]
+        },
+        {
+          "name": "creator_fee_destination",
+          "writable": true
+        },
+        {
+          "name": "trader",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "event_authority",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  95,
+                  95,
+                  101,
+                  118,
+                  101,
+                  110,
+                  116,
+                  95,
+                  97,
+                  117,
+                  116,
+                  104,
+                  111,
+                  114,
+                  105,
+                  116,
+                  121
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": {
+              "name": "DepositFeeParams"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "freeze_sharing_admin",
+      "discriminator": [
+        147,
+        190,
+        25,
+        157,
+        201,
+        142,
+        166,
+        59
+      ],
+      "accounts": [
+        {
+          "name": "fee_vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  102,
+                  101,
+                  101,
+                  45,
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "token_mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "token_mint"
+        },
+        {
+          "name": "admin",
+          "signer": true,
+          "relations": [
+            "fee_vault"
+          ]
+        },
+        {
+          "name": "event_authority",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  95,
+                  95,
+                  101,
+                  118,
+                  101,
+                  110,
+                  116,
+                  95,
+                  97,
+                  117,
+                  116,
+                  104,
+                  111,
+                  114,
+                  105,
+                  116,
+                  121
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "init_routing_config",
+      "discriminator": [
+        37,
+        187,
+        41,
+        217,
+        166,
+        205,
+        19,
+        55
+      ],
+      "accounts": [
+        {
+          "name": "fee_router_config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  102,
+                  101,
+                  101,
+                  95,
+                  114,
+                  111,
+                  117,
+                  116,
+                  101,
+                  114
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "caller_authority",
+          "signer": true
+        },
+        {
+          "name": "routing_config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  111,
+                  117,
+                  116,
+                  105,
+                  110,
+                  103,
+                  95,
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "mint"
+        },
+        {
+          "name": "fee_vault",
+          "writable": true,
+          "optional": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  102,
+                  101,
+                  101,
+                  45,
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "event_authority",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  95,
+                  95,
+                  101,
+                  118,
+                  101,
+                  110,
+                  116,
+                  95,
+                  97,
+                  117,
+                  116,
+                  104,
+                  111,
+                  114,
+                  105,
+                  116,
+                  121
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": {
+              "name": "InitRoutingConfigParams"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "initialize_fee_router_config",
+      "discriminator": [
+        11,
+        76,
+        134,
+        197,
+        43,
+        247,
+        133,
+        27
+      ],
+      "accounts": [
+        {
+          "name": "fee_router_config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  102,
+                  101,
+                  101,
+                  95,
+                  114,
+                  111,
+                  117,
+                  116,
+                  101,
+                  114
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "program",
+          "address": "EscapeFezQneK4bXRhcaBW19qQNj2xLJpaJX9pouM6C1"
+        },
+        {
+          "name": "program_data"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "event_authority",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  95,
+                  95,
+                  101,
+                  118,
+                  101,
+                  110,
+                  116,
+                  95,
+                  97,
+                  117,
+                  116,
+                  104,
+                  111,
+                  114,
+                  105,
+                  116,
+                  121
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "set_allocations",
+      "discriminator": [
+        66,
+        88,
+        197,
+        213,
+        234,
+        204,
+        219,
+        244
+      ],
+      "accounts": [
+        {
+          "name": "fee_vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  102,
+                  101,
+                  101,
+                  45,
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "token_mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "routing_config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  111,
+                  117,
+                  116,
+                  105,
+                  110,
+                  103,
+                  95,
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "token_mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "token_mint"
+        },
+        {
+          "name": "creator",
+          "signer": true
+        },
+        {
+          "name": "event_authority",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  95,
+                  95,
+                  101,
+                  118,
+                  101,
+                  110,
+                  116,
+                  95,
+                  97,
+                  117,
+                  116,
+                  104,
+                  111,
+                  114,
+                  105,
+                  116,
+                  121
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": {
+              "name": "SetAllocationsParams"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "transfer_sharing_admin",
+      "discriminator": [
+        142,
+        250,
+        90,
+        194,
+        133,
+        110,
+        143,
+        135
+      ],
+      "accounts": [
+        {
+          "name": "fee_vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  102,
+                  101,
+                  101,
+                  45,
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "token_mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "token_mint"
+        },
+        {
+          "name": "admin",
+          "signer": true,
+          "relations": [
+            "fee_vault"
+          ]
+        },
+        {
+          "name": "event_authority",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  95,
+                  95,
+                  101,
+                  118,
+                  101,
+                  110,
+                  116,
+                  95,
+                  97,
+                  117,
+                  116,
+                  104,
+                  111,
+                  114,
+                  105,
+                  116,
+                  121
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "new_admin",
+          "type": "pubkey"
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "FeeRouterConfig",
+      "discriminator": [
+        251,
+        108,
+        251,
+        52,
+        103,
+        123,
+        51,
+        114
+      ]
+    },
+    {
+      "name": "FeeVault",
+      "discriminator": [
+        192,
+        178,
+        69,
+        232,
+        58,
+        149,
+        157,
+        132
+      ]
+    },
+    {
+      "name": "RoutingConfig",
+      "discriminator": [
+        190,
+        168,
+        253,
+        113,
+        121,
+        66,
+        215,
+        86
+      ]
+    },
+    {
+      "name": "UserCashbackAccumulator",
+      "discriminator": [
+        143,
+        160,
+        226,
+        243,
+        3,
+        191,
+        92,
+        249
+      ]
+    }
+  ],
+  "events": [
+    {
+      "name": "AllocationsUpdated",
+      "discriminator": [
+        97,
+        171,
+        21,
+        101,
+        243,
+        48,
+        182,
+        32
+      ]
+    },
+    {
+      "name": "CashbackClaimed",
+      "discriminator": [
+        44,
+        124,
+        7,
+        151,
+        134,
+        141,
+        253,
+        227
+      ]
+    },
+    {
+      "name": "CreatorFeeDeposited",
+      "discriminator": [
+        206,
+        136,
+        32,
+        88,
+        119,
+        145,
+        244,
+        194
+      ]
+    },
+    {
+      "name": "FeeRouterConfigInitialized",
+      "discriminator": [
+        186,
+        138,
+        101,
+        255,
+        72,
+        80,
+        194,
+        127
+      ]
+    },
+    {
+      "name": "RoutingConfigInitialized",
+      "discriminator": [
+        134,
+        214,
+        5,
+        90,
+        76,
+        247,
+        30,
+        35
+      ]
+    },
+    {
+      "name": "SharingAdminTransferred",
+      "discriminator": [
+        244,
+        216,
+        31,
+        53,
+        9,
+        108,
+        48,
+        14
+      ]
+    },
+    {
+      "name": "SharingAllocationsFrozen",
+      "discriminator": [
+        64,
+        150,
+        239,
+        181,
+        10,
+        130,
+        72,
+        159
+      ]
+    },
+    {
+      "name": "SharingClaimed",
+      "discriminator": [
+        79,
+        66,
+        9,
+        38,
+        143,
+        61,
+        234,
+        232
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "Unauthorized",
+      "msg": "Unauthorized — caller is not the authority"
+    },
+    {
+      "code": 6001,
+      "name": "MathOverflow",
+      "msg": "Math overflow"
+    },
+    {
+      "code": 6002,
+      "name": "TooManyAllocations",
+      "msg": "Too many allocations — maximum is 10"
+    },
+    {
+      "code": 6003,
+      "name": "EmptyAllocations",
+      "msg": "Allocations cannot be empty"
+    },
+    {
+      "code": 6004,
+      "name": "AllocationsMustSumTo10000",
+      "msg": "Allocation shares must sum to exactly 10000 basis points"
+    },
+    {
+      "code": 6005,
+      "name": "DuplicateRecipient",
+      "msg": "Duplicate recipient in allocations"
+    },
+    {
+      "code": 6006,
+      "name": "ZeroShareNotAllowed",
+      "msg": "Zero share is not allowed"
+    },
+    {
+      "code": 6007,
+      "name": "NotAnAllocationRecipient",
+      "msg": "Caller is not an allocation recipient"
+    },
+    {
+      "code": 6008,
+      "name": "NothingToClaim",
+      "msg": "Nothing to claim — all entitled fees already claimed"
+    },
+    {
+      "code": 6009,
+      "name": "ZeroAmount",
+      "msg": "Amount must be greater than zero"
+    },
+    {
+      "code": 6010,
+      "name": "InsufficientVaultBalance",
+      "msg": "Vault balance insufficient for remaining claims"
+    },
+    {
+      "code": 6011,
+      "name": "UnauthorizedCaller",
+      "msg": "Caller is not authorized for this operation"
+    },
+    {
+      "code": 6012,
+      "name": "CallerNotAllowlisted",
+      "msg": "Caller is not one of the two programs fixed at deployment (escape_curve, escape_swap)"
+    },
+    {
+      "code": 6013,
+      "name": "NotACpi",
+      "msg": "Instruction must be invoked via CPI"
+    },
+    {
+      "code": 6014,
+      "name": "RoutingIsCashback",
+      "msg": "Routing is Cashback — sharing operation rejected"
+    },
+    {
+      "code": 6015,
+      "name": "RoutingAccountsMismatch",
+      "msg": "Supplied accounts do not match the routing variant"
+    },
+    {
+      "code": 6016,
+      "name": "SharingFrozen",
+      "msg": "Sharing allocations are frozen and immutable"
+    },
+    {
+      "code": 6017,
+      "name": "SourceCallerMismatch",
+      "msg": "Declared deposit source does not match the caller's fixed source"
+    },
+    {
+      "code": 6018,
+      "name": "RecipientNotWritable",
+      "msg": "A leaver-payout recipient account is not writable"
+    },
+    {
+      "code": 6019,
+      "name": "NotProgramUpgradeAuthority",
+      "msg": "Signer is not the program upgrade authority"
+    },
+    {
+      "code": 6020,
+      "name": "InvalidFeeDestinationOwner",
+      "msg": "creator_fee_destination is not owned by the expected program"
+    },
+    {
+      "code": 6021,
+      "name": "FeeDestinationPdaMismatch",
+      "msg": "creator_fee_destination does not match the PDA derived for the routing mode"
+    },
+    {
+      "code": 6022,
+      "name": "FeeDestinationTypeMismatch",
+      "msg": "creator_fee_destination has the wrong size/discriminator/state for the routing mode"
+    },
+    {
+      "code": 6023,
+      "name": "ZeroRecipient",
+      "msg": "Allocation recipient must not be the zero/system pubkey — credited fees would be permanently unclaimable"
+    },
+    {
+      "code": 6024,
+      "name": "InvalidCreator",
+      "msg": "Coin creator must not be the default (all-zero) address"
+    },
+    {
+      "code": 6025,
+      "name": "AccountSizeMismatch",
+      "msg": "Account data is not the exact size of its account type"
+    }
+  ],
+  "types": [
+    {
+      "name": "Allocation",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "recipient",
+            "type": "pubkey"
+          },
+          {
+            "name": "share_bps",
+            "type": "u16"
+          }
+        ]
+      }
+    },
+    {
+      "name": "AllocationsUpdated",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "token_mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "admin",
+            "type": "pubkey"
+          },
+          {
+            "name": "allocations",
+            "type": {
+              "vec": {
+                "defined": {
+                  "name": "Allocation"
+                }
+              }
+            }
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "CashbackClaimed",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "user",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "total_claimed",
+            "type": "u64"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "CreatorFeeDeposited",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "trader",
+            "type": "pubkey"
+          },
+          {
+            "name": "source",
+            "type": {
+              "defined": {
+                "name": "DepositSource"
+              }
+            }
+          },
+          {
+            "name": "routing",
+            "type": {
+              "defined": {
+                "name": "CreatorFeeRouting"
+              }
+            }
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "destination_total_after",
+            "type": "u64"
+          },
+          {
+            "name": "sharing_recipients",
+            "type": {
+              "vec": "pubkey"
+            }
+          },
+          {
+            "name": "sharing_claimable_after",
+            "type": {
+              "vec": "u64"
+            }
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "CreatorFeeRouting",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Cashback"
+          },
+          {
+            "name": "Sharing"
+          }
+        ]
+      }
+    },
+    {
+      "name": "DepositFeeParams",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "source",
+            "type": {
+              "defined": {
+                "name": "DepositSource"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "DepositSource",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "EscapeCurve"
+          },
+          {
+            "name": "EscapeSwap"
+          }
+        ]
+      }
+    },
+    {
+      "name": "FeeRouterConfig",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "escape_curve_cpi_authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "escape_swap_cpi_authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "FeeRouterConfigInitialized",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "escape_curve_cpi_authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "escape_swap_cpi_authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "FeeVault",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "token_mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "admin",
+            "type": "pubkey"
+          },
+          {
+            "name": "frozen",
+            "type": "bool"
+          },
+          {
+            "name": "allocations",
+            "type": {
+              "vec": {
+                "defined": {
+                  "name": "Allocation"
+                }
+              }
+            }
+          },
+          {
+            "name": "balances",
+            "type": {
+              "vec": {
+                "defined": {
+                  "name": "RecipientBalance"
+                }
+              }
+            }
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "InitRoutingConfigParams",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "routing",
+            "type": {
+              "defined": {
+                "name": "CreatorFeeRouting"
+              }
+            }
+          },
+          {
+            "name": "creator",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "RecipientBalance",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "recipient",
+            "type": "pubkey"
+          },
+          {
+            "name": "claimable",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "RoutingConfig",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "routing",
+            "type": {
+              "defined": {
+                "name": "CreatorFeeRouting"
+              }
+            }
+          },
+          {
+            "name": "fee_vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "RoutingConfigInitialized",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "creator",
+            "type": "pubkey"
+          },
+          {
+            "name": "routing",
+            "type": {
+              "defined": {
+                "name": "CreatorFeeRouting"
+              }
+            }
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "SetAllocationsParams",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "allocations",
+            "type": {
+              "vec": {
+                "defined": {
+                  "name": "Allocation"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "SharingAdminTransferred",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "token_mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "old_admin",
+            "type": "pubkey"
+          },
+          {
+            "name": "new_admin",
+            "type": "pubkey"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "SharingAllocationsFrozen",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "token_mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "admin",
+            "type": "pubkey"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "SharingClaimed",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "recipient",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "UserCashbackAccumulator",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "user",
+            "type": "pubkey"
+          },
+          {
+            "name": "accrued",
+            "type": "u64"
+          },
+          {
+            "name": "claimed",
+            "type": "u64"
+          },
+          {
+            "name": "initialized",
+            "type": "bool"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    }
+  ]
+}

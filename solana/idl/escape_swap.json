@@ -1,0 +1,1966 @@
+{
+  "address": "EscapeSwCMQocQoabyGaXDyN1BmhCR6orUV7kmxFRmY",
+  "metadata": {
+    "name": "escape_swap",
+    "version": "0.2.0",
+    "spec": "0.1.0",
+    "description": "EscapeSwap — the canonical post-graduation constant-product pool program (Token-2022 base, wSOL quote)"
+  },
+  "instructions": [
+    {
+      "name": "accept_admin",
+      "discriminator": [
+        112,
+        42,
+        45,
+        90,
+        116,
+        181,
+        13,
+        170
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "signer": true
+        },
+        {
+          "name": "global_config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  119,
+                  97,
+                  112,
+                  95,
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "event_authority",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  95,
+                  95,
+                  101,
+                  118,
+                  101,
+                  110,
+                  116,
+                  95,
+                  97,
+                  117,
+                  116,
+                  104,
+                  111,
+                  114,
+                  105,
+                  116,
+                  121
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "initialize_canonical_pool",
+      "discriminator": [
+        95,
+        3,
+        175,
+        157,
+        175,
+        199,
+        230,
+        213
+      ],
+      "accounts": [
+        {
+          "name": "caller_authority",
+          "signer": true
+        },
+        {
+          "name": "curve_vault",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "global_config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  119,
+                  97,
+                  112,
+                  95,
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "authority",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116,
+                  95,
+                  97,
+                  110,
+                  100,
+                  95,
+                  108,
+                  112,
+                  95,
+                  109,
+                  105,
+                  110,
+                  116,
+                  95,
+                  97,
+                  117,
+                  116,
+                  104,
+                  95,
+                  115,
+                  101,
+                  101,
+                  100
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "pool_state",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "global_config"
+              },
+              {
+                "kind": "account",
+                "path": "base_mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "base_mint"
+        },
+        {
+          "name": "quote_mint",
+          "address": "So11111111111111111111111111111111111111112"
+        },
+        {
+          "name": "lp_mint",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108,
+                  95,
+                  108,
+                  112,
+                  95,
+                  109,
+                  105,
+                  110,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool_state"
+              }
+            ]
+          }
+        },
+        {
+          "name": "caller_base_account",
+          "writable": true
+        },
+        {
+          "name": "caller_lp_token",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "caller_authority"
+              },
+              {
+                "kind": "account",
+                "path": "lp_token_program"
+              },
+              {
+                "kind": "account",
+                "path": "lp_mint"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                140,
+                151,
+                37,
+                143,
+                78,
+                36,
+                137,
+                241,
+                187,
+                61,
+                16,
+                41,
+                20,
+                142,
+                13,
+                131,
+                11,
+                90,
+                19,
+                153,
+                218,
+                255,
+                16,
+                132,
+                4,
+                142,
+                123,
+                216,
+                219,
+                233,
+                248,
+                89
+              ]
+            }
+          }
+        },
+        {
+          "name": "base_vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108,
+                  95,
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool_state"
+              },
+              {
+                "kind": "account",
+                "path": "base_mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "quote_vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108,
+                  95,
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool_state"
+              },
+              {
+                "kind": "account",
+                "path": "quote_mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "lp_token_program",
+          "address": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+        },
+        {
+          "name": "base_token_program"
+        },
+        {
+          "name": "quote_token_program"
+        },
+        {
+          "name": "associated_token_program",
+          "address": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "init_base_amount",
+          "type": "u64"
+        },
+        {
+          "name": "init_quote_amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "initialize_global_config",
+      "discriminator": [
+        113,
+        216,
+        122,
+        131,
+        225,
+        209,
+        22,
+        55
+      ],
+      "accounts": [
+        {
+          "name": "deployer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "global_config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  119,
+                  97,
+                  112,
+                  95,
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "program",
+          "address": "EscapeSwCMQocQoabyGaXDyN1BmhCR6orUV7kmxFRmY"
+        },
+        {
+          "name": "program_data"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "event_authority",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  95,
+                  95,
+                  101,
+                  118,
+                  101,
+                  110,
+                  116,
+                  95,
+                  97,
+                  117,
+                  116,
+                  104,
+                  111,
+                  114,
+                  105,
+                  116,
+                  121
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": {
+              "name": "InitializeGlobalConfigParams"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "propose_admin",
+      "discriminator": [
+        121,
+        214,
+        199,
+        212,
+        87,
+        39,
+        117,
+        234
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "signer": true
+        },
+        {
+          "name": "global_config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  119,
+                  97,
+                  112,
+                  95,
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "event_authority",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  95,
+                  95,
+                  101,
+                  118,
+                  101,
+                  110,
+                  116,
+                  95,
+                  97,
+                  117,
+                  116,
+                  104,
+                  111,
+                  114,
+                  105,
+                  116,
+                  121
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "new_admin",
+          "type": "pubkey"
+        }
+      ]
+    },
+    {
+      "name": "swap_base_input",
+      "discriminator": [
+        143,
+        190,
+        90,
+        218,
+        196,
+        30,
+        51,
+        222
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "authority",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116,
+                  95,
+                  97,
+                  110,
+                  100,
+                  95,
+                  108,
+                  112,
+                  95,
+                  109,
+                  105,
+                  110,
+                  116,
+                  95,
+                  97,
+                  117,
+                  116,
+                  104,
+                  95,
+                  115,
+                  101,
+                  101,
+                  100
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "global_config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  119,
+                  97,
+                  112,
+                  95,
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "curve_global_config"
+        },
+        {
+          "name": "pool_state",
+          "writable": true
+        },
+        {
+          "name": "input_token_account",
+          "writable": true
+        },
+        {
+          "name": "output_token_account",
+          "writable": true
+        },
+        {
+          "name": "input_vault",
+          "writable": true
+        },
+        {
+          "name": "output_vault",
+          "writable": true
+        },
+        {
+          "name": "input_token_program"
+        },
+        {
+          "name": "output_token_program"
+        },
+        {
+          "name": "input_token_mint"
+        },
+        {
+          "name": "output_token_mint"
+        },
+        {
+          "name": "base_mint"
+        },
+        {
+          "name": "protocol_fee_destination_ata",
+          "writable": true
+        },
+        {
+          "name": "fee_program",
+          "address": "EscapeFezQneK4bXRhcaBW19qQNj2xLJpaJX9pouM6C1"
+        },
+        {
+          "name": "fee_router_config"
+        },
+        {
+          "name": "cpi_authority",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  112,
+                  105,
+                  95,
+                  97,
+                  117,
+                  116,
+                  104,
+                  111,
+                  114,
+                  105,
+                  116,
+                  121
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "routing_config"
+        },
+        {
+          "name": "creator_fee_destination",
+          "writable": true
+        },
+        {
+          "name": "creator_fee_transient_wsol",
+          "writable": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "fee_event_authority"
+        },
+        {
+          "name": "event_authority",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  95,
+                  95,
+                  101,
+                  118,
+                  101,
+                  110,
+                  116,
+                  95,
+                  97,
+                  117,
+                  116,
+                  104,
+                  111,
+                  114,
+                  105,
+                  116,
+                  121
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "amount_in",
+          "type": "u64"
+        },
+        {
+          "name": "minimum_amount_out",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "swap_base_output",
+      "discriminator": [
+        55,
+        217,
+        98,
+        86,
+        163,
+        74,
+        180,
+        173
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "authority",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116,
+                  95,
+                  97,
+                  110,
+                  100,
+                  95,
+                  108,
+                  112,
+                  95,
+                  109,
+                  105,
+                  110,
+                  116,
+                  95,
+                  97,
+                  117,
+                  116,
+                  104,
+                  95,
+                  115,
+                  101,
+                  101,
+                  100
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "global_config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  119,
+                  97,
+                  112,
+                  95,
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "curve_global_config"
+        },
+        {
+          "name": "pool_state",
+          "writable": true
+        },
+        {
+          "name": "input_token_account",
+          "writable": true
+        },
+        {
+          "name": "output_token_account",
+          "writable": true
+        },
+        {
+          "name": "input_vault",
+          "writable": true
+        },
+        {
+          "name": "output_vault",
+          "writable": true
+        },
+        {
+          "name": "input_token_program"
+        },
+        {
+          "name": "output_token_program"
+        },
+        {
+          "name": "input_token_mint"
+        },
+        {
+          "name": "output_token_mint"
+        },
+        {
+          "name": "base_mint"
+        },
+        {
+          "name": "protocol_fee_destination_ata",
+          "writable": true
+        },
+        {
+          "name": "fee_program",
+          "address": "EscapeFezQneK4bXRhcaBW19qQNj2xLJpaJX9pouM6C1"
+        },
+        {
+          "name": "fee_router_config"
+        },
+        {
+          "name": "cpi_authority",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  112,
+                  105,
+                  95,
+                  97,
+                  117,
+                  116,
+                  104,
+                  111,
+                  114,
+                  105,
+                  116,
+                  121
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "routing_config"
+        },
+        {
+          "name": "creator_fee_destination",
+          "writable": true
+        },
+        {
+          "name": "creator_fee_transient_wsol",
+          "writable": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "fee_event_authority"
+        },
+        {
+          "name": "event_authority",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  95,
+                  95,
+                  101,
+                  118,
+                  101,
+                  110,
+                  116,
+                  95,
+                  97,
+                  117,
+                  116,
+                  104,
+                  111,
+                  114,
+                  105,
+                  116,
+                  121
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "max_amount_in",
+          "type": "u64"
+        },
+        {
+          "name": "amount_out",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "update_fee_tiers",
+      "discriminator": [
+        196,
+        121,
+        165,
+        164,
+        129,
+        224,
+        44,
+        162
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "signer": true
+        },
+        {
+          "name": "global_config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  119,
+                  97,
+                  112,
+                  95,
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "event_authority",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  95,
+                  95,
+                  101,
+                  118,
+                  101,
+                  110,
+                  116,
+                  95,
+                  97,
+                  117,
+                  116,
+                  104,
+                  111,
+                  114,
+                  105,
+                  116,
+                  121
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "fee_tiers",
+          "type": {
+            "vec": {
+              "defined": {
+                "name": "FeeTier"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "update_protocol_treasuries",
+      "discriminator": [
+        128,
+        8,
+        84,
+        161,
+        185,
+        78,
+        94,
+        194
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "signer": true
+        },
+        {
+          "name": "global_config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  119,
+                  97,
+                  112,
+                  95,
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "event_authority",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  95,
+                  95,
+                  101,
+                  118,
+                  101,
+                  110,
+                  116,
+                  95,
+                  97,
+                  117,
+                  116,
+                  104,
+                  111,
+                  114,
+                  105,
+                  116,
+                  121
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "protocol_treasuries",
+          "type": {
+            "vec": "pubkey"
+          }
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "GlobalConfig",
+      "discriminator": [
+        149,
+        8,
+        156,
+        202,
+        160,
+        252,
+        176,
+        217
+      ]
+    },
+    {
+      "name": "PoolState",
+      "discriminator": [
+        247,
+        237,
+        227,
+        245,
+        215,
+        195,
+        222,
+        70
+      ]
+    }
+  ],
+  "events": [
+    {
+      "name": "AdminProposedEvent",
+      "discriminator": [
+        212,
+        163,
+        91,
+        28,
+        223,
+        95,
+        2,
+        102
+      ]
+    },
+    {
+      "name": "AdminTransferredEvent",
+      "discriminator": [
+        158,
+        233,
+        64,
+        41,
+        184,
+        122,
+        98,
+        76
+      ]
+    },
+    {
+      "name": "EscapeSwapSwapEvent",
+      "discriminator": [
+        234,
+        193,
+        3,
+        103,
+        220,
+        29,
+        190,
+        114
+      ]
+    },
+    {
+      "name": "FeeTierTableUpdatedEvent",
+      "discriminator": [
+        159,
+        154,
+        190,
+        120,
+        193,
+        8,
+        202,
+        29
+      ]
+    },
+    {
+      "name": "GlobalConfigInitializedEvent",
+      "discriminator": [
+        192,
+        221,
+        199,
+        247,
+        198,
+        130,
+        104,
+        93
+      ]
+    },
+    {
+      "name": "PoolTierTransitionedEvent",
+      "discriminator": [
+        167,
+        37,
+        82,
+        167,
+        113,
+        16,
+        2,
+        163
+      ]
+    },
+    {
+      "name": "ProtocolTreasuriesUpdatedEvent",
+      "discriminator": [
+        14,
+        124,
+        227,
+        87,
+        175,
+        157,
+        21,
+        91
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "EmptySupply",
+      "msg": "Pool reserve is empty"
+    },
+    {
+      "code": 6001,
+      "name": "ExceededSlippage",
+      "msg": "Exceeds desired slippage limit"
+    },
+    {
+      "code": 6002,
+      "name": "ZeroTradingTokens",
+      "msg": "Swap results in zero trading tokens"
+    },
+    {
+      "code": 6003,
+      "name": "InvalidVault",
+      "msg": "Input and output vaults must be the pool's two vaults"
+    },
+    {
+      "code": 6004,
+      "name": "InitLpAmountTooLess",
+      "msg": "Initial LP amount is zero"
+    },
+    {
+      "code": 6005,
+      "name": "MathOverflow",
+      "msg": "Math overflow"
+    },
+    {
+      "code": 6006,
+      "name": "EmptyFeeTiers",
+      "msg": "Fee tier list must contain at least one tier"
+    },
+    {
+      "code": 6007,
+      "name": "TooManyFeeTiers",
+      "msg": "Fee tier list exceeds the program-allocated maximum"
+    },
+    {
+      "code": 6008,
+      "name": "FeeTierFirstLowerNotZero",
+      "msg": "First fee tier must start at market cap 0"
+    },
+    {
+      "code": 6009,
+      "name": "FeeTierLastUpperNotMax",
+      "msg": "Last fee tier must extend to u64::MAX"
+    },
+    {
+      "code": 6010,
+      "name": "FeeTierLowerNotBelowUpper",
+      "msg": "Fee tier lower bound must be strictly less than its upper bound"
+    },
+    {
+      "code": 6011,
+      "name": "FeeTierNotContiguous",
+      "msg": "Fee tiers must be contiguous and sorted ascending"
+    },
+    {
+      "code": 6012,
+      "name": "FeeTierCbpsSumExceedsCap",
+      "msg": "Fee tier creator + protocol + lp exceeds the 1.8% maximum"
+    },
+    {
+      "code": 6013,
+      "name": "EmptyProtocolTreasuries",
+      "msg": "Protocol treasury list must contain at least one entry"
+    },
+    {
+      "code": 6014,
+      "name": "TooManyProtocolTreasuries",
+      "msg": "Protocol treasury list exceeds the program-allocated maximum"
+    },
+    {
+      "code": 6015,
+      "name": "DuplicateProtocolTreasury",
+      "msg": "Protocol treasury list contains a duplicate entry"
+    },
+    {
+      "code": 6016,
+      "name": "DefaultProtocolTreasury",
+      "msg": "Protocol treasury list contains the default (all-zero) address"
+    },
+    {
+      "code": 6017,
+      "name": "NotProgramUpgradeAuthority",
+      "msg": "Signer is not the program upgrade authority or program is not upgradeable"
+    },
+    {
+      "code": 6018,
+      "name": "CallerNotBondingCurvePda",
+      "msg": "Caller authority is not the escape_curve bonding-curve PDA for the supplied base mint"
+    },
+    {
+      "code": 6019,
+      "name": "CurveVaultPdaMismatch",
+      "msg": "curve_vault is not the escape_curve ['curve-vault', base_mint] PDA"
+    },
+    {
+      "code": 6020,
+      "name": "CurveVaultNotSystemOwned",
+      "msg": "curve_vault must be owned by the System Program to be a valid rent payer"
+    },
+    {
+      "code": 6021,
+      "name": "QuoteMintMismatch",
+      "msg": "Quote mint must be wrapped SOL"
+    },
+    {
+      "code": 6022,
+      "name": "BaseMintNotToken2022",
+      "msg": "Base mint must be a Token-2022 mint"
+    },
+    {
+      "code": 6023,
+      "name": "UnsupportedTokenExtension",
+      "msg": "Base mint carries a Token-2022 extension outside the metadata-only allowlist"
+    },
+    {
+      "code": 6024,
+      "name": "MissingMetadataPointer",
+      "msg": "Base mint is missing the required Token-2022 MetadataPointer extension"
+    },
+    {
+      "code": 6025,
+      "name": "MissingTokenMetadata",
+      "msg": "Base mint is missing the required Token-2022 TokenMetadata extension"
+    },
+    {
+      "code": 6026,
+      "name": "MetadataPointerNotSelfPointing",
+      "msg": "Base mint MetadataPointer must self-point to the mint"
+    },
+    {
+      "code": 6027,
+      "name": "BaseMintAuthorityNotRevoked",
+      "msg": "Base mint still has a mint, freeze, metadata-pointer or metadata-update authority"
+    },
+    {
+      "code": 6028,
+      "name": "BaseMintProgramMismatch",
+      "msg": "Base mint's owning program does not match the threaded base_token_program"
+    },
+    {
+      "code": 6029,
+      "name": "QuoteMintProgramMismatch",
+      "msg": "Quote mint's owning program does not match the threaded quote_token_program"
+    },
+    {
+      "code": 6030,
+      "name": "InitialReservesZero",
+      "msg": "Initial pool reserves must be non-zero on both sides"
+    },
+    {
+      "code": 6031,
+      "name": "LpSupplyNonZero",
+      "msg": "LP mint supply is non-zero after the atomic graduation burn"
+    },
+    {
+      "code": 6032,
+      "name": "LpMintAuthorityNotClosed",
+      "msg": "LP mint authority was not closed to None after the atomic graduation burn"
+    },
+    {
+      "code": 6033,
+      "name": "LpFreezeAuthorityNotClosed",
+      "msg": "LP freeze authority was not closed to None after the atomic graduation burn"
+    },
+    {
+      "code": 6034,
+      "name": "GloballyPaused",
+      "msg": "EscapeHub Solana trading is globally paused"
+    },
+    {
+      "code": 6035,
+      "name": "CurveGlobalConfigMismatch",
+      "msg": "curve_global_config is not escape_curve's GlobalConfig PDA"
+    },
+    {
+      "code": 6036,
+      "name": "InvalidCurveGlobalConfig",
+      "msg": "curve_global_config data is not a valid escape_curve GlobalConfig"
+    },
+    {
+      "code": 6037,
+      "name": "PoolNotCanonical",
+      "msg": "Pool was not created via initialize_canonical_pool"
+    },
+    {
+      "code": 6038,
+      "name": "InvalidBaseMint",
+      "msg": "Base mint must be the non-quote side of the canonical pool"
+    },
+    {
+      "code": 6039,
+      "name": "EmptyPoolReserves",
+      "msg": "Pool reserves are empty; tier resolution requires both sides non-zero"
+    },
+    {
+      "code": 6040,
+      "name": "EmptyBaseMintSupply",
+      "msg": "Base mint supply is zero; tier resolution requires a non-zero supply"
+    },
+    {
+      "code": 6041,
+      "name": "NoMatchingTier",
+      "msg": "No fee tier matched the computed market cap (GlobalConfig invariant violated)"
+    },
+    {
+      "code": 6042,
+      "name": "InputTokenProgramMismatch",
+      "msg": "input_token_mint / input_token_account / input_vault owner does not match the threaded input_token_program"
+    },
+    {
+      "code": 6043,
+      "name": "OutputTokenProgramMismatch",
+      "msg": "output_token_mint / output_token_account / output_vault owner does not match the threaded output_token_program"
+    },
+    {
+      "code": 6044,
+      "name": "ProtocolFeeDestinationMintMismatch",
+      "msg": "protocol_fee_destination_ata mint must be wrapped SOL"
+    },
+    {
+      "code": 6045,
+      "name": "ProtocolTreasuryNotAllowlisted",
+      "msg": "protocol_fee_destination_ata owner is not in GlobalConfig.protocol_treasuries allowlist"
+    },
+    {
+      "code": 6046,
+      "name": "ProtocolFeeDestinationTokenProgramMismatch",
+      "msg": "protocol_fee_destination_ata owning program does not match the direction-resolved quote_token_program"
+    },
+    {
+      "code": 6047,
+      "name": "UnexpectedCurveResultFee",
+      "msg": "Curve result fee field non-zero where EscapeSwap requires zero (fund_fee always 0; creator_fee 0 on sells where it is computed off-curve)"
+    },
+    {
+      "code": 6053,
+      "name": "NotAdmin",
+      "msg": "Signer is not the GlobalConfig admin"
+    },
+    {
+      "code": 6054,
+      "name": "NoPendingAdmin",
+      "msg": "No admin transfer is pending"
+    },
+    {
+      "code": 6055,
+      "name": "NotPendingAdmin",
+      "msg": "Signer is not the pending GlobalConfig admin"
+    },
+    {
+      "code": 6056,
+      "name": "AccountSizeMismatch",
+      "msg": "Account data is not the exact size of its account type"
+    },
+    {
+      "code": 6057,
+      "name": "TraderMustBeWritableSigner",
+      "msg": "The trader named after the swap's accounts must be a writable signer of the transaction"
+    },
+    {
+      "code": 6058,
+      "name": "TraderNeedsInstructionsSysvar",
+      "msg": "A named trader must be followed by the instructions sysvar"
+    },
+    {
+      "code": 6059,
+      "name": "TraderMustSignTheTransaction",
+      "msg": "The named trader must sign the transaction itself: the executing top-level instruction must list it as a signer"
+    },
+    {
+      "code": 6060,
+      "name": "CreatorFeeTransientNotProgramCreated",
+      "msg": "creator_fee_transient_wsol must be the trader's program-created account ['creator_fee_transient', trader]"
+    }
+  ],
+  "types": [
+    {
+      "name": "AdminProposedEvent",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "admin",
+            "type": "pubkey"
+          },
+          {
+            "name": "proposed_admin",
+            "type": "pubkey"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "AdminTransferredEvent",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "previous_admin",
+            "type": "pubkey"
+          },
+          {
+            "name": "new_admin",
+            "type": "pubkey"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "EscapeSwapSwapEvent",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "swapper",
+            "type": "pubkey"
+          },
+          {
+            "name": "base_mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "is_buy",
+            "type": "bool"
+          },
+          {
+            "name": "amount_in",
+            "type": "u64"
+          },
+          {
+            "name": "amount_out",
+            "type": "u64"
+          },
+          {
+            "name": "gross_quote",
+            "type": "u64"
+          },
+          {
+            "name": "protocol_fee",
+            "type": "u64"
+          },
+          {
+            "name": "creator_fee",
+            "type": "u64"
+          },
+          {
+            "name": "lp_fee",
+            "type": "u64"
+          },
+          {
+            "name": "tier_index",
+            "type": "u8"
+          },
+          {
+            "name": "market_cap_quote_units",
+            "type": "u128"
+          },
+          {
+            "name": "price_after_scaled_1e9",
+            "type": "u128"
+          },
+          {
+            "name": "protocol_treasury",
+            "type": "pubkey"
+          },
+          {
+            "name": "slot",
+            "type": "u64"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "FeeTier",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "market_cap_lower_quote_units",
+            "type": "u64"
+          },
+          {
+            "name": "market_cap_upper_quote_units",
+            "type": "u64"
+          },
+          {
+            "name": "creator_fee_cbps",
+            "type": "u32"
+          },
+          {
+            "name": "protocol_fee_cbps",
+            "type": "u32"
+          },
+          {
+            "name": "lp_fee_cbps",
+            "type": "u32"
+          }
+        ]
+      }
+    },
+    {
+      "name": "FeeTierTableUpdatedEvent",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "admin",
+            "type": "pubkey"
+          },
+          {
+            "name": "fee_tiers",
+            "type": {
+              "vec": {
+                "defined": {
+                  "name": "FeeTier"
+                }
+              }
+            }
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GlobalConfig",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "admin",
+            "type": "pubkey"
+          },
+          {
+            "name": "curve_global_config",
+            "type": "pubkey"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "pending_admin",
+            "type": {
+              "option": "pubkey"
+            }
+          },
+          {
+            "name": "fee_tiers",
+            "type": {
+              "vec": {
+                "defined": {
+                  "name": "FeeTier"
+                }
+              }
+            }
+          },
+          {
+            "name": "protocol_treasuries",
+            "type": {
+              "vec": "pubkey"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "GlobalConfigInitializedEvent",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "admin",
+            "type": "pubkey"
+          },
+          {
+            "name": "curve_global_config",
+            "type": "pubkey"
+          },
+          {
+            "name": "fee_tiers",
+            "type": {
+              "vec": {
+                "defined": {
+                  "name": "FeeTier"
+                }
+              }
+            }
+          },
+          {
+            "name": "protocol_treasuries",
+            "type": {
+              "vec": "pubkey"
+            }
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "InitializeGlobalConfigParams",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "fee_tiers",
+            "type": {
+              "vec": {
+                "defined": {
+                  "name": "FeeTier"
+                }
+              }
+            }
+          },
+          {
+            "name": "protocol_treasuries",
+            "type": {
+              "vec": "pubkey"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "PoolState",
+      "serialization": "bytemuckunsafe",
+      "repr": {
+        "kind": "c",
+        "packed": true
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "token_0_vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "token_1_vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "token_0_mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "token_1_mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "token_0_program",
+            "type": "pubkey"
+          },
+          {
+            "name": "token_1_program",
+            "type": "pubkey"
+          },
+          {
+            "name": "auth_bump",
+            "type": "u8"
+          },
+          {
+            "name": "mint_0_decimals",
+            "type": "u8"
+          },
+          {
+            "name": "mint_1_decimals",
+            "type": "u8"
+          },
+          {
+            "name": "last_tier_index",
+            "type": "u8"
+          },
+          {
+            "name": "canonical",
+            "type": "bool"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PoolTierTransitionedEvent",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "old_tier_index",
+            "type": "u8"
+          },
+          {
+            "name": "new_tier_index",
+            "type": "u8"
+          },
+          {
+            "name": "old_creator_cbps",
+            "type": "u32"
+          },
+          {
+            "name": "new_creator_cbps",
+            "type": "u32"
+          },
+          {
+            "name": "old_protocol_cbps",
+            "type": "u32"
+          },
+          {
+            "name": "new_protocol_cbps",
+            "type": "u32"
+          },
+          {
+            "name": "old_lp_cbps",
+            "type": "u32"
+          },
+          {
+            "name": "new_lp_cbps",
+            "type": "u32"
+          },
+          {
+            "name": "market_cap_quote_units",
+            "type": "u128"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ProtocolTreasuriesUpdatedEvent",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "admin",
+            "type": "pubkey"
+          },
+          {
+            "name": "protocol_treasuries",
+            "type": {
+              "vec": "pubkey"
+            }
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    }
+  ]
+}

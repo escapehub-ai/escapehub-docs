@@ -1,0 +1,115 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "version": 2,
+  "name": "EscapeHub Developers",
+  "colors": {
+    "primary": "#7c3aed",
+    "light": "#a78bfa",
+    "dark": "#8b5cf6"
+  },
+  "background": {
+    "color": {
+      "light": "#ffffff",
+      "dark": "#0f0d1a"
+    }
+  },
+  "fonts": {
+    "heading": {
+      "family": "Outfit",
+      "weight": 600
+    },
+    "body": {
+      "family": "Outfit"
+    }
+  },
+  "logo": {
+    "light": "/images/logo-black.svg",
+    "dark": "/images/logo-white.svg",
+    "href": "https://escapehub.ai"
+  },
+  "favicon": "/images/favicon.ico",
+  "contextual": {
+    "options": ["copy", "view", "chatgpt", "claude", "perplexity", "cursor", "vscode", "mcp"]
+  },
+  "navigation": {
+    "groups": [
+      {
+        "group": "Overview",
+        "pages": ["index", "coverage"]
+      },
+      {
+        "group": "Solana",
+        "icon": "/images/chains/solana.svg",
+        "pages": [
+          "getting-started",
+          "solana/programs",
+          "solana/coin-lifecycle",
+          "solana/create-coin",
+          "solana/bonding-curve",
+          "solana/escapeswap-pools",
+          "solana/creator-fees",
+          "solana/events-and-errors",
+          {
+            "group": "Interface reference",
+            "icon": "book",
+            "pages": [
+              "solana/reference/escape-curve",
+              "solana/reference/escape-fee",
+              "solana/reference/escapeswap"
+            ]
+          }
+        ]
+      },
+      {
+        "group": "EVM",
+        "icon": "/images/chains/ethereum.svg",
+        "pages": [
+          "evm/guide",
+          "evm/quickstart",
+          "evm/base",
+          "evm/robinhood",
+          "evm/create-coin",
+          "evm/trading",
+          "evm/pools",
+          "evm/fees",
+          "evm/events-and-errors",
+          "evm/abi",
+          {
+            "group": "Interface reference",
+            "icon": "book",
+            "pages": [
+              "evm/reference/token-factory",
+              "evm/reference/bonding-curve-market",
+              "evm/reference/escape-token",
+              "evm/reference/escape-swap-router",
+              "evm/reference/escape-fee-hook",
+              "evm/reference/fee-splitter",
+              "evm/reference/cashback",
+              "evm/reference/claim-router",
+              "evm/reference/uniswap-v4-quoter"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "navbar": {
+    "links": [
+      {
+        "label": "GitHub",
+        "href": "https://github.com/escapehub-ai/escapehub-docs"
+      }
+    ],
+    "primary": {
+      "type": "button",
+      "label": "Open EscapeHub",
+      "href": "https://escapehub.ai"
+    }
+  },
+  "seo": {
+    "metatags": {
+      "canonical": "https://docs.escapehub.ai"
+    }
+  }
+}

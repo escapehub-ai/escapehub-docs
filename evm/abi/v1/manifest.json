@@ -1,0 +1,122 @@
+{
+  "version": "v1",
+  "build": {
+    "compiler": "solc 0.8.24",
+    "viaIR": true,
+    "optimizerRuns": 1,
+    "evmVersion": "cancun"
+  },
+  "files": {
+    "TokenFactory": "a1b691010245668db05b996c08d65c48b837af494870e371fbc872780d6f4f10",
+    "BondingCurveMarket": "ada5d418700a678b9b0a4b81165faf2987d5d809b61edd47358d4ee2766f3111",
+    "EscapeToken": "464d32b041a20dfda62fa33314515a18c1955057cf91cce6dae86ab3f934cb2f",
+    "EscapeSwapRouter": "6758fe47845f0257ba48c9306fffb0e33c0d3078cfaf92d8e4b774d11f01556c",
+    "EscapeFeeHook": "ea9fa62d84738695c1a52e9b3e67191b5aeda9ceb256a9eb86855d2c9bc1b50e",
+    "FeeSplitter": "b6bb1fbbc390e6944ba44fcc61391cf4687c6c0a270d0a9c8784b4239b14d27e",
+    "Cashback": "6a4f822abb464d586592f27570746f516e2b132cb45b2a431fde732b833901ab",
+    "ClaimRouter": "8b19f4ab9db50defbbf3044a68f0b4bb1b579db45585e20d91d6114a0c1d9b26",
+    "UniswapV4Quoter": "13aed26317c5682502b674d8f7c733866b9c599cc3d7e0ab9768a57be06f6ba5"
+  },
+  "networks": {
+    "base": {
+      "chainId": 8453,
+      "contracts": {
+        "TokenFactory": {
+          "address": "0x99Feb0E3d5Ba40eB5DF8D914f5A06370CaE5CA6E",
+          "proxy": "ERC-1967",
+          "implementation": "0x7516c4b41604b21bd4eb7ada8f8bfd0c1430dff7"
+        },
+        "EscapeFeeHook": {
+          "address": "0x02B9F879b64958EAe4B4703668376F9eF42528CC",
+          "proxy": "ERC-1967",
+          "implementation": "0xe4423b13e0a1e41ae76e1896b0eebfa1d91329c3"
+        },
+        "EscapeSwapRouter": {
+          "address": "0x8dA6CE1deb128C45DDEbc8Db91A7845fBaE5CA6E",
+          "proxy": "ERC-1967",
+          "implementation": "0x4ef4d2cfe64ba80624058983865e45ba279a2a89"
+        },
+        "Cashback": {
+          "address": "0x5c70f3Ed2992995AF4e1C5b4305a9f803aE5CA6E",
+          "proxy": "ERC-1967",
+          "implementation": "0xbd90ca1869a40c675ed6730c16b86dd6dd6768ed"
+        },
+        "ClaimRouter": {
+          "address": "0xBC5fC5E8Df51B456e43907606Bb5771d7aE5CA6E",
+          "proxy": "none"
+        },
+        "BondingCurveMarket": {
+          "address": "one per coin",
+          "proxy": "beacon",
+          "beacon": "0x716c0f04d7ff737228e215ae08d4c6ae3ae5ca6e",
+          "implementation": "0xa34ef803cb8b99dda9036ffb86b659167d2e1f41"
+        },
+        "FeeSplitter": {
+          "address": "one per coin",
+          "proxy": "beacon",
+          "beacon": "0x04f0da4cf0a2ffcc5cde56c32d3a7cc61ae5ca6e",
+          "implementation": "0x498c2bc4e1dcdf4e47bde3b58be16e7bfb937a2e"
+        },
+        "EscapeToken": {
+          "address": "one per coin",
+          "proxy": "none"
+        },
+        "UniswapV4Quoter": {
+          "address": "0xE1A6C5803e3c44368b171BD680c7D32dfc92CA47",
+          "proxy": "none",
+          "publisher": "Uniswap"
+        }
+      }
+    },
+    "robinhood": {
+      "chainId": 4663,
+      "contracts": {
+        "TokenFactory": {
+          "address": "0x99Feb0E3d5Ba40eB5DF8D914f5A06370CaE5CA6E",
+          "proxy": "ERC-1967",
+          "implementation": "0xccb6f16bdfb62769505c68bcb281aee40fb7d840"
+        },
+        "EscapeFeeHook": {
+          "address": "0x5F49F1E00F805A9038117D702a74EE3E0eA068cC",
+          "proxy": "ERC-1967",
+          "implementation": "0xd158325259e0ae368bda61eae74314d695f663a3"
+        },
+        "EscapeSwapRouter": {
+          "address": "0x8dA6CE1deb128C45DDEbc8Db91A7845fBaE5CA6E",
+          "proxy": "ERC-1967",
+          "implementation": "0xc972cbb5f78b3acae61b161fb56fff2f1befe28a"
+        },
+        "Cashback": {
+          "address": "0x5c70f3Ed2992995AF4e1C5b4305a9f803aE5CA6E",
+          "proxy": "ERC-1967",
+          "implementation": "0x0ebb58faeaae6d6124ca07593dd86185d891462d"
+        },
+        "ClaimRouter": {
+          "address": "0xBC5fC5E8Df51B456e43907606Bb5771d7aE5CA6E",
+          "proxy": "none"
+        },
+        "BondingCurveMarket": {
+          "address": "one per coin",
+          "proxy": "beacon",
+          "beacon": "0x716c0f04d7ff737228e215ae08d4c6ae3ae5ca6e",
+          "implementation": "0xc6c52ad17f8f52ed2afc7b460c6d7d8df4266e1a"
+        },
+        "FeeSplitter": {
+          "address": "one per coin",
+          "proxy": "beacon",
+          "beacon": "0x04f0da4cf0a2ffcc5cde56c32d3a7cc61ae5ca6e",
+          "implementation": "0x0110b482dd5a435cc83550c367ab95a4b7db8623"
+        },
+        "EscapeToken": {
+          "address": "one per coin",
+          "proxy": "none"
+        },
+        "UniswapV4Quoter": {
+          "address": "0x8dc178efb8111bb0973dd9d722ebeff267c98f94",
+          "proxy": "none",
+          "publisher": "Uniswap"
+        }
+      }
+    }
+  }
+}

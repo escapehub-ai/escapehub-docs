@@ -1,0 +1,423 @@
+/* EscapeHub's own colours on the docs site: the app's Midnight theme in dark
+   mode (page #0f0d1a, cards #1a1830, accent #8b5cf6, bright accent #a78bfa)
+   and its violet accent in light mode. Mintlify loads every .css file of the
+   site on every page. */
+
+:root {
+  --eh-accent: #8b5cf6;
+  --eh-accent-bright: #a78bfa;
+  --eh-active-bg: #5b21b6;
+  --eh-active-indicator: #c4b5fd;
+  /* Behind white labels (primary buttons, selected tabs): the deeper violet,
+     5.7:1 with white. The brighter violets stay for accents. */
+  --eh-label-bg: #7c3aed;
+  --eh-label-bg-hover: #6d28d9;
+}
+
+html.dark {
+  --eh-active-bg: #3b2580;
+  --eh-active-indicator: #a78bfa;
+}
+
+/* Every control shows the hand cursor. Mintlify's controls (Copy page and its
+   menu, search, the theme switch, tabs, copy buttons) use
+   var(--cursor-interactive), which its theme sets to the arrow; plain buttons
+   (the sidebar's section headers, "On this page") get the browser's arrow.
+   Disabled and busy buttons keep Mintlify's not-allowed cursor. */
+:root {
+  --cursor-interactive: pointer;
+}
+button:not(:disabled):not([data-disabled]):not([aria-disabled="true"]):not([aria-busy="true"]),
+[role="button"]:not([aria-disabled="true"]),
+[role="tab"]:not([aria-disabled="true"]),
+summary {
+  cursor: pointer;
+}
+
+/* The page you are on, in the sidebar: white text on a deeper violet row
+   rounded on every corner, with a straight bright purple pill along its left
+   edge, as in the app's sidebar. Every row's content sits 6px in, so the text
+   clears the pill whichever row is active. */
+a[data-layout-item="sidebar-item"] > :first-child,
+a[data-layout-item="sidebar-group-trigger"] > :first-child {
+  margin-inline-start: 6px;
+}
+a[data-layout-item="sidebar-item"][aria-current="page"] {
+  position: relative;
+  color: #ffffff !important;
+  background: var(--eh-active-bg) !important;
+  border-radius: 8px !important;
+  font-weight: 600;
+}
+a[data-layout-item="sidebar-item"][aria-current="page"]::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  inset-inline-start: 0;
+  width: 5px;
+  border-radius: 9999px;
+  background: var(--eh-active-indicator);
+}
+a[data-layout-item="sidebar-item"][aria-current="page"] * {
+  color: #ffffff !important;
+}
+
+/* Primary buttons: a white label on the deeper violet, darker on hover. */
+[data-component-item="button"][data-variant="brand"] {
+  background: var(--eh-label-bg) !important;
+  color: #ffffff !important;
+}
+@media (forced-colors: none) {
+  [data-component-item="button"][data-variant="brand"] {
+    border: none !important;
+  }
+}
+[data-component-item="button"][data-variant="brand"]:hover {
+  background: var(--eh-label-bg-hover) !important;
+}
+
+/* Selected tabs: a violet pill with a white label. The pill marks the
+   selection, so Mintlify's sliding underline is not drawn, except in forced
+   colours (high contrast), where the underline is the only mark. Every tab has
+   the pill's padding, so selecting one moves no label. */
+@media (forced-colors: none) {
+  [data-component-item="tabs-indicator"] {
+    display: none !important;
+  }
+}
+[data-component-item="tabs-tab"] {
+  border-radius: 6px !important;
+  padding-inline: 12px !important;
+}
+[data-component-item="tabs-tab"][aria-selected="true"] {
+  background: var(--eh-label-bg) !important;
+}
+[data-component-item="tabs-tab"][aria-selected="true"],
+[data-component-item="tabs-tab"][aria-selected="true"] * {
+  color: #ffffff !important;
+}
+
+/* The language tabs of a code group (TypeScript, Go) take the same pill, drawn
+   inside the 28px toolbar row (the tab itself is taller and reaches the code)
+   and level with the copy button. */
+[data-component-item="code-block-tab"] {
+  padding-inline: 8px !important;
+}
+[data-component-item="code-block-tab"][aria-selected="true"] {
+  background: transparent !important;
+}
+[data-component-item="code-block-tab"][aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 4px 0 4.5px;
+  z-index: -1;
+  border-radius: 6px;
+  background: var(--eh-label-bg);
+}
+[data-component-item="code-block-tab"][aria-selected="true"],
+[data-component-item="code-block-tab"][aria-selected="true"] * {
+  color: #ffffff !important;
+}
+
+/* Code blocks: a violet frame (which carries the title and the copy button)
+   with a subtle border, around a code surface of its own. Dark mode uses the
+   Midnight palette; light mode a pale violet frame around a white surface,
+   which keeps the light syntax colours (comments included) readable. */
+:root {
+  --eh-code-frame: #f3f0ff;
+  --eh-code-surface: #ffffff;
+  --eh-code-border: #ddd5fb;
+  --eh-code-edge: rgba(124, 58, 237, 0.14);
+  --eh-code-label: #4f4a68;
+  --eh-code-icon: #5b5677;
+  --eh-code-icon-hover: #5b21b6;
+  --eh-code-icon-hover-bg: rgba(124, 58, 237, 0.12);
+}
+
+html.dark {
+  --eh-code-frame: #211c40;
+  --eh-code-surface: #17132e;
+  --eh-code-border: rgba(139, 92, 246, 0.34);
+  --eh-code-edge: rgba(139, 92, 246, 0.18);
+  --eh-code-label: #b8b2cc;
+  --eh-code-icon: #b8b2cc;
+  --eh-code-icon-hover: #ffffff;
+  --eh-code-icon-hover-bg: rgba(139, 92, 246, 0.24);
+}
+
+[data-component-item="code-block"] {
+  background: var(--eh-code-frame) !important;
+  border: 1px solid var(--eh-code-border);
+}
+
+/* The code surface, its line-number gutter (--cb-bg) and its inner hairline
+   (--shadow-part-inset, read by the card's ::after). */
+[data-component-item="code-block-card"] {
+  --cb-bg: var(--eh-code-surface);
+  --shadow-part-inset: inset 0 0 0 1px var(--eh-code-edge);
+  background: var(--eh-code-surface) !important;
+}
+
+[data-component-item="code-block-title"] {
+  color: var(--eh-code-label);
+}
+
+/* The copy button stays visible on every block, with a clear icon and a
+   violet hover. */
+[data-component-item="code-block-copy"] {
+  color: var(--eh-code-icon) !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+[data-component-item="code-block-copy"] svg {
+  color: inherit !important;
+}
+[data-component-item="code-block-copy"]:hover,
+[data-component-item="code-block-copy"]:focus-visible {
+  color: var(--eh-code-icon-hover) !important;
+  background: var(--eh-code-icon-hover-bg) !important;
+}
+[data-component-item="code-block-copy"]:focus-visible {
+  outline: 2px solid var(--eh-code-link) !important;
+  outline-offset: 1px;
+}
+
+/* Untitled blocks (most shell commands): no empty toolbar row. The copy
+   button sits beside the code, level with its first line, so it never covers
+   a long command that scrolls sideways. A block with a title or tabs keeps
+   its toolbar row. */
+[data-component-item="code-block"]:has(> [data-component-item="code-block-header"] > [data-component-item="code-block-title"]:empty) {
+  flex-direction: row-reverse;
+  align-items: flex-start;
+}
+[data-component-item="code-block"]:has(> [data-component-item="code-block-header"] > [data-component-item="code-block-title"]:empty) > [data-component-item="code-block-header"] {
+  flex: none;
+  margin-top: 4px;
+}
+[data-component-item="code-block-header"] > [data-component-item="code-block-title"]:empty {
+  display: none;
+}
+@media print {
+  [data-component-item="code-block"]:has(> [data-component-item="code-block-header"] > [data-component-item="code-block-title"]:empty) > [data-component-item="code-block-header"] {
+    display: none;
+  }
+}
+
+/* A "Source on GitHub" link right after an example belongs to that example:
+   it is drawn as the block's footer strip, with a violet link and arrow. The
+   same strip holds an address block's "View on <explorer> · Reference" line
+   (its first link goes to an explorer's address or account page). The block's
+   rule takes the two cases as one relative selector list: :has() cannot hold
+   another :has(). */
+:root {
+  --eh-code-link: #6d28d9;
+}
+html.dark {
+  --eh-code-link: #c4b5fd;
+}
+[data-component-item="code-block"]:has(+ p > a[href*="/escapehub-docs/blob/"]:only-child, + p > a:first-child:is([href*="/address/"], [href*="/account/"])) {
+  border-bottom: none;
+  border-bottom-left-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+  margin-bottom: 0 !important;
+}
+[data-component-item="code-block"] + p:is(:has(> a[href*="/escapehub-docs/blob/"]:only-child), :has(> a:first-child:is([href*="/address/"], [href*="/account/"]))) {
+  margin-top: 0 !important;
+  padding: 4px 12px 6px;
+  text-align: end;
+  font-size: 13px;
+  color: var(--eh-code-label);
+  background: var(--eh-code-frame);
+  border: 1px solid var(--eh-code-border);
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+[data-component-item="code-block"] + p:is(:has(> a[href*="/escapehub-docs/blob/"]:only-child), :has(> a:first-child:is([href*="/address/"], [href*="/account/"]))) > a,
+[data-component-item="code-block"] + p:is(:has(> a[href*="/escapehub-docs/blob/"]:only-child), :has(> a:first-child:is([href*="/address/"], [href*="/account/"]))) > a * {
+  color: var(--eh-code-link) !important;
+  font-size: 13px;
+  font-weight: 500;
+}
+[data-component-item="code-block"] + p:is(:has(> a[href*="/escapehub-docs/blob/"]:only-child), :has(> a:first-child:is([href*="/address/"], [href*="/account/"]))) > a:focus-visible {
+  outline: 2px solid var(--eh-code-link) !important;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Interface reference pages only (Solana and EVM). */
+
+/* Each instruction, function, event or error heading reads as an ordinary
+   section heading set in monospace: the heading's own colour and weight at a
+   clear 20px, with nothing drawn behind the name. Mintlify makes the whole
+   heading its permalink (the #buy address and the "On this page" entry are
+   its own); a small link icon at the end of that link marks it, after the
+   last word (also on the three headings with a word after the name, such as
+   "Buy event"): grey at rest (Mintlify's --text-main-weak) and violet on
+   hover and keyboard focus (--eh-code-link, above). The icon is a small box
+   of its own, so a name that fits its line is never split to make room for
+   it: when the line is full, the icon moves to the next line. */
+article[data-page-href*="/reference/"] h3 code {
+  font-size: 1.25rem !important;
+  font-weight: 600;
+  color: inherit !important;
+  background: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+}
+article[data-page-href*="/reference/"] h3 > a[data-component-item="heading-anchor"]:has(> code)::after {
+  content: "";
+  display: inline-block;
+  width: 0.875rem;
+  height: 0.875rem;
+  margin-inline-start: 0.5rem;
+  vertical-align: -0.05em;
+  background-color: var(--text-main-weak);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7.1 4.7l1.5-1.5a2.75 2.75 0 0 1 3.9 3.9L11 8.6'/%3E%3Cpath d='M8.9 11.3l-1.5 1.5a2.75 2.75 0 0 1-3.9-3.9L5 7.4'/%3E%3Cpath d='M6.2 9.8l3.6-3.6'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7.1 4.7l1.5-1.5a2.75 2.75 0 0 1 3.9 3.9L11 8.6'/%3E%3Cpath d='M8.9 11.3l-1.5 1.5a2.75 2.75 0 0 1-3.9-3.9L5 7.4'/%3E%3Cpath d='M6.2 9.8l3.6-3.6'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+article[data-page-href*="/reference/"] h3 > a[data-component-item="heading-anchor"]:has(> code):is(:hover, :focus-visible)::after {
+  background-color: var(--eh-code-link);
+}
+/* High contrast replaces background colours, which would hide the icon:
+   there it takes the system link colour. */
+@media (forced-colors: active) {
+  article[data-page-href*="/reference/"] h3 > a[data-component-item="heading-anchor"]:has(> code)::after {
+    forced-color-adjust: none;
+    background-color: LinkText;
+  }
+}
+/* On paper there is nothing to follow. */
+@media print {
+  article[data-page-href*="/reference/"] h3 > a[data-component-item="heading-anchor"]:has(> code)::after {
+    display: none;
+  }
+}
+
+/* Solana account tables (#, Account, Flags, Address or seeds): the only
+   four-column tables on the Solana reference pages. One neutral surface, a
+   slightly stronger header and thin row dividers; identifiers stay
+   monospace, without chips. #, Account and Flags are as narrow as their
+   content, and Address or seeds takes the rest. Account names never wrap;
+   seeds wrap only between words, and an address stays whole. A table wider
+   than the page (on a phone) scrolls sideways inside Mintlify's own
+   scroller; the page itself does not. */
+:root {
+  --eh-acct-surface: #fafafa;
+  --eh-acct-head: #f0f0f2;
+  --eh-acct-line: #e6e6e9;
+  --eh-acct-head-text: #27272a;
+  --eh-acct-text: #3f3f46;
+  --eh-acct-ident: #18181b;
+}
+/* Screen only: printed from dark mode the page is white, so the light
+   values apply. */
+@media not print {
+  html.dark {
+    --eh-acct-surface: rgba(255, 255, 255, 0.025);
+    --eh-acct-head: rgba(255, 255, 255, 0.06);
+    --eh-acct-line: rgba(255, 255, 255, 0.09);
+    --eh-acct-head-text: #e4e4e7;
+    --eh-acct-text: #b9b9c1;
+    --eh-acct-ident: #ededf0;
+  }
+}
+article[data-page-href*="/solana/reference/"] [data-component-item="docs-table-scroller"]:has(> table > thead > tr > th:nth-child(4):last-child) {
+  margin-inline: 0 !important;
+  padding-inline: 0 !important;
+  border: 1px solid var(--eh-acct-line);
+  border-radius: 8px;
+  background: var(--eh-acct-surface);
+  container-type: inline-size;
+}
+article[data-page-href*="/solana/reference/"] table:has(> thead > tr > th:nth-child(4):last-child) {
+  table-layout: auto !important;
+  width: 100% !important;
+}
+article[data-page-href*="/solana/reference/"] table:has(> thead > tr > th:nth-child(4):last-child) :is(th, td) {
+  width: auto !important;
+  padding: 8px !important;
+  font-size: 0.875rem !important;
+  line-height: 1.5 !important;
+  vertical-align: top;
+  color: var(--eh-acct-text) !important;
+  background: transparent !important;
+  border-width: 0 0 1px 0 !important;
+  border-style: solid !important;
+  border-color: var(--eh-acct-line) !important;
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+}
+article[data-page-href*="/solana/reference/"] table:has(> thead > tr > th:nth-child(4):last-child) :is(th, td):first-child {
+  padding-inline-start: 12px !important;
+}
+article[data-page-href*="/solana/reference/"] table:has(> thead > tr > th:nth-child(4):last-child) :is(th, td):last-child {
+  padding-inline-end: 12px !important;
+}
+article[data-page-href*="/solana/reference/"] table:has(> thead > tr > th:nth-child(4):last-child) thead th {
+  background: var(--eh-acct-head) !important;
+  color: var(--eh-acct-head-text) !important;
+  font-weight: 600;
+}
+article[data-page-href*="/solana/reference/"] table:has(> thead > tr > th:nth-child(4):last-child) tbody tr:last-child > td {
+  border-bottom-width: 0 !important;
+}
+article[data-page-href*="/solana/reference/"] table:has(> thead > tr > th:nth-child(4):last-child) :is(th, td):is(:nth-child(1), :nth-child(2), :nth-child(3)) {
+  width: 1% !important;
+  white-space: nowrap;
+}
+article[data-page-href*="/solana/reference/"] table:has(> thead > tr > th:nth-child(4):last-child) td code {
+  background: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  /* 12px: this monospace font runs wide, so it reads at the size of the
+     14px text, and the widest tables (a 44-character address beside a
+     28-character account name) fit the desktop column without scrolling. */
+  font-size: 0.75rem !important;
+  color: var(--eh-acct-ident) !important;
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+}
+/* The widest tables need about 703px. Where the column is a little
+   narrower (window widths of 1024–1055px, and 768–783px), the cells give up
+   some side padding instead of scrolling. */
+@container (min-width: 600px) and (max-width: 702.98px) {
+  article[data-page-href*="/solana/reference/"] table:has(> thead > tr > th:nth-child(4):last-child) :is(th, td) {
+    padding-inline: 4px !important;
+  }
+  article[data-page-href*="/solana/reference/"] table:has(> thead > tr > th:nth-child(4):last-child) :is(th, td):first-child {
+    padding-inline-start: 8px !important;
+  }
+  article[data-page-href*="/solana/reference/"] table:has(> thead > tr > th:nth-child(4):last-child) :is(th, td):last-child {
+    padding-inline-end: 8px !important;
+  }
+}
+/* On a phone the table scrolls anyway, so Address or seeds keeps the most
+   room rather than wrapping seeds over several lines. */
+@container (max-width: 599.98px) {
+  article[data-page-href*="/solana/reference/"] table:has(> thead > tr > th:nth-child(4):last-child) > thead > tr > th:nth-child(4) {
+    min-width: 14rem;
+  }
+}
+/* On paper nothing scrolls: Address or seeds may wrap anywhere so the widest
+   tables fit the printed column. Account names stay whole. The scroller does
+   not clip in print, so the header's top corners follow the frame's radius
+   themselves. */
+@media print {
+  article[data-page-href*="/solana/reference/"] table:has(> thead > tr > th:nth-child(4):last-child) td:nth-child(4),
+  article[data-page-href*="/solana/reference/"] table:has(> thead > tr > th:nth-child(4):last-child) td:nth-child(4) code {
+    overflow-wrap: anywhere !important;
+  }
+  article[data-page-href*="/solana/reference/"] table:has(> thead > tr > th:nth-child(4):last-child) > thead > tr > th:first-child {
+    border-start-start-radius: 7px;
+  }
+  article[data-page-href*="/solana/reference/"] table:has(> thead > tr > th:nth-child(4):last-child) > thead > tr > th:last-child {
+    border-start-end-radius: 7px;
+  }
+}
