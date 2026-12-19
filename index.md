@@ -92,3 +92,5 @@ seven of them against the chain.
 
 Questions about an integration, or something in these docs that does not work as described?
 Email [support@escapehub.ai](mailto:support@escapehub.ai).
+
+If your question is about a transaction, include the network and transaction ID so we can find it.
