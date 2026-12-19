@@ -87,3 +87,8 @@ with the commands to rebuild the deployed binaries and compare them with the pro
 chain. For Base and Robinhood Chain, the [ABI files](./evm/abi.md) of EscapeHub's contracts
 come from a build whose code matches the deployed contracts byte for byte, and a script checks
 seven of them against the chain.
+
+## Get help
+
+Questions about an integration, or something in these docs that does not work as described?
+Email [support@escapehub.ai](mailto:support@escapehub.ai).
